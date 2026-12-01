@@ -190,46 +190,17 @@ class LevelConfig(BaseModel):
 def default_levels() -> list[LevelConfig]:
     """Return the ten default level configurations."""
     return [
-        LevelConfig(
-            width=20, height=20,
-            escape_time=6,
-            level_max_time=90),
-        LevelConfig(
-            width=22, height=20,
-            escape_time=5,
-            level_max_time=95),
-        LevelConfig(
-            width=24, height=20,
-            escape_time=4,
-            level_max_time=105),
-        LevelConfig(
-            width=26, height=20,
-            escape_time=3,
-            level_max_time=115),
-        LevelConfig(
-            width=28, height=20,
-            escape_time=2,
-            level_max_time=120),
-        LevelConfig(
-            width=30, height=20,
-            escape_time=5,
-            level_max_time=125),
-        LevelConfig(
-            width=32, height=20,
-            escape_time=2,
-            level_max_time=130),
-        LevelConfig(
-            width=34, height=20,
-            escape_time=2,
-            level_max_time=140),
-        LevelConfig(
-            width=36, height=20,
-            escape_time=1,
-            level_max_time=150),
-        LevelConfig(
-            width=40, height=20,
-            escape_time=0,
-            level_max_time=160),]
+        LevelConfig(width=20, height=20, escape_time=6, level_max_time=90),
+        LevelConfig(width=22, height=20, escape_time=5, level_max_time=100),
+        LevelConfig(width=24, height=20, escape_time=4, level_max_time=110),
+        LevelConfig(width=26, height=20, escape_time=3, level_max_time=115),
+        LevelConfig(width=28, height=20, escape_time=2, level_max_time=125),
+        LevelConfig(width=30, height=20, escape_time=5, level_max_time=135),
+        LevelConfig(width=32, height=20, escape_time=2, level_max_time=140),
+        LevelConfig(width=34, height=20, escape_time=2, level_max_time=150),
+        LevelConfig(width=36, height=20, escape_time=1, level_max_time=160),
+        LevelConfig(width=40, height=20, escape_time=1, level_max_time=175),
+    ]
 
 
 class ParseConfig(BaseModel):
@@ -238,7 +209,7 @@ class ParseConfig(BaseModel):
     highscore_filename: Path = Path("scores.json")
     levels: list[LevelConfig] = Field(default_factory=default_levels)
     lives: int = 3
-    speed_player: int = 40
+    speed_player: int = 100
     speed_ghosts: int = 25
     time_respawn_ghost: int = 3
     pacgum: int = 100
@@ -433,7 +404,7 @@ class ParseConfig(BaseModel):
     ) -> int:
         """Validate movement speed or use the default for the field."""
         defaults: dict[str, int] = {
-            "speed_player": 40,
+            "speed_player": 100,
             "speed_ghosts": 25,
         }
 
