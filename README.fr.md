@@ -152,7 +152,6 @@ Le fichier de configuration principal en développement est [`config.json`](conf
   "points_per_ghost": 200,
   "time_respawn_ghost": 3,
   "seed": 42,
-  "perfect": false
 }
 ```
 

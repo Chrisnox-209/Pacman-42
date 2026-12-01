@@ -152,7 +152,6 @@ The main development configuration is [`config.json`](config.json). Its format i
   "points_per_ghost": 200,
   "time_respawn_ghost": 3,
   "seed": 42,
-  "perfect": false
 }
 ```
 
