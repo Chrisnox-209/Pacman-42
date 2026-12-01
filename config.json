@@ -63,7 +63,7 @@
 	    }
 	],
     "lives": 3,
-    "speed_player": 40,
+    "speed_player": 100,
     "speed_ghosts": 25,
 	"time_respawn_ghost": 3,
 	"pacgum": 42,

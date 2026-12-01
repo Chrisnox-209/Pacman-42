@@ -3,7 +3,7 @@ MYPY_FLAGS = --warn-return-any --warn-unused-ignores --ignore-missing-imports \
 MYPY_STRICT = --strict
 FLAKE_STRICT = --max-complexity=30
 
-MAIN = src/__main__.py
+MAIN = pac-man.py
 CONFIG = config.json
 
 .PHONY: all install run clean lint lint-strict debug build clean-all
@@ -14,7 +14,7 @@ install:
 	@uv sync
 
 run:
-	@uv run python -m src $(CONFIG)
+	@uv run python $(MAIN) $(CONFIG)
 
 clean:
 	@rm -rf .venv __pycache__ .mypy_cache
@@ -44,7 +44,7 @@ lint-strict:
 	@uv run python3 -m flake8 --exclude .venv,llm_sdk $(FLAKE_STRICT) .
 
 debug:
-	@uv run python3 -m pdb -m src $(CONFIG)
+	@uv run python3 -m pdb $(MAIN) $(CONFIG)
 
 build:
 	@bash build.sh
