@@ -56,6 +56,10 @@ def main(file_config: str | None) -> None:
         scores = highscore_to_data(
             file_score, create_if_missing=packaged
         )
+        if file_config is not None:
+            if file_score.resolve() == Path(file_config).resolve():
+                raise ValueError("The highscore path is "
+                                 "the configuration file")
     except ValidationError as error:
         print(f"\n{Color.RED.value}[ERROR FILE SCORE]"
               f"{Color.ORANGE.value}",
