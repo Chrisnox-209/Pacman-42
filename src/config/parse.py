@@ -216,7 +216,6 @@ class ParseConfig(BaseModel):
     points_per_super_pacgum: int = 10
     points_per_ghost: int = 15
     seed: int = 42
-    perfect: bool = False
 
     @field_validator("highscore_filename", mode="before")
     @classmethod
