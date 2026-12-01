@@ -179,7 +179,6 @@ The **built-in default** is the value used by `ParseConfig()` when a setting is 
 | `points_per_ghost` | `15` | `200` | Points for eating a frightened ghost. |
 | `seed` | `42` | `42` | Reproducible maze seed for level 1. |
 | `levels[].level_max_time` | `90` for each default level | `90` to `145` | Time limit in seconds, configured separately for each level; accepted range: 90–180. |
-| `perfect` | `false` | `false` | Passed to the external maze generator; kept `false` for the assignment. |
 
 Speeds use a base of **10 cells per second**: `100` means 10 cells/s, `40` means 4 cells/s, and `25` means 2.5 cells/s. These are target movement rates; actual timing depends on the game loop.
 

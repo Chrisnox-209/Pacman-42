@@ -179,7 +179,6 @@ La colonne **Valeur par défaut** correspond aux valeurs utilisées par `ParseCo
 | `points_per_ghost` | `15` | `200` | Points gagnés en mangeant un fantôme effrayé. |
 | `seed` | `42` | `42` | Seed de génération reproductible du premier niveau. |
 | `levels[].level_max_time` | `90` pour chaque niveau par défaut | `90` à `145` | Temps limite en secondes, propre à chaque niveau ; plage autorisée : 90–180. |
-| `perfect` | `false` | `false` | Paramètre transmis au générateur externe, conservé à `false` pour le sujet. |
 
 Les vitesses utilisent une base de **10 cases par seconde** : `100` correspond à 10 cases/s, `40` à 4 cases/s et `25` à 2,5 cases/s. Ce sont des cadences visées ; la cadence réelle dépend de la boucle de jeu.
 
