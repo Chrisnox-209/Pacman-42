@@ -208,8 +208,8 @@ class ParseConfig(BaseModel):
     highscore_filename: Path = Path("scores.json")
     levels: list[LevelConfig] = Field(default_factory=default_levels)
     lives: int = 3
-    speed_player: int = 100
-    speed_ghosts: int = 90
+    speed_player: int = 40
+    speed_ghosts: int = 25
     time_respawn_ghost: int = 3
     pacgum: int = 100
     points_per_pacgum: int = 1
@@ -271,6 +271,17 @@ class ParseConfig(BaseModel):
             )
             return 3
 
+        if value > 10:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}(lives: {value})"
+                f"{Color.RST.value} Lives must be equal "
+                "to or less than 10\n"
+                f"{Color.MAGENTA.value}[Default value] "
+                f"{Color.GREEN.value}Live = 3"
+            )
+            return 3
+
         return value
 
     @field_validator("pacgum", mode="before")
@@ -309,11 +320,15 @@ class ParseConfig(BaseModel):
                 LevelConfig.model_validate(level)
                 for level in value
             ]
-        except ValidationError:
+        except ValidationError as error:
+            message: str = error.errors()[0]["msg"].removeprefix(
+                "Value error, ")
+
             print(
                 f"\n{Color.ORANGE.value}[WARN] "
                 f"{Color.RED.value}(levels: invalid)"
-                f"{Color.RST.value} Invalid level configuration\n"
+                f"{Color.RST.value} Invalid level configuration"
+                f"{message}\n"
                 f"{Color.MAGENTA.value}[Default value] "
                 f"{Color.GREEN.value}Default levels loaded"
             )
@@ -343,17 +358,37 @@ class ParseConfig(BaseModel):
         assert info.field_name is not None
         default_points: int = defaults[info.field_name]
 
-        if type(value) is not int or value < 1:
+        if type(value) is not int:
             print(
                 f"\n{Color.ORANGE.value}[WARN] "
                 f"{Color.RED.value}({info.field_name}: {value})"
-                f"{Color.RST.value} Points must be an integer "
+                f"{Color.RST.value} Points must be an integer \n"
+                f"{Color.MAGENTA.value}[Default value] "
+                f"{Color.GREEN.value}{info.field_name} = {default_points}"
+            )
+            return default_points
+
+        if value < 1:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({info.field_name}: {value})"
+                f"{Color.RST.value} The number of points must be "
                 "equal to or greater than 1\n"
                 f"{Color.MAGENTA.value}[Default value] "
                 f"{Color.GREEN.value}{info.field_name} = {default_points}"
             )
             return default_points
 
+        if value > 100:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({info.field_name}: {value})"
+                f"{Color.RST.value} The number of points must be "
+                "equal to or less than 100\n"
+                f"{Color.MAGENTA.value}[Default value] "
+                f"{Color.GREEN.value}{info.field_name} = {default_points}"
+            )
+            return default_points
         return value
 
     @field_validator(
@@ -369,8 +404,8 @@ class ParseConfig(BaseModel):
     ) -> int:
         """Validate movement speed or use the default for the field."""
         defaults: dict[str, int] = {
-            "speed_player": 100,
-            "speed_ghosts": 90,
+            "speed_player": 40,
+            "speed_ghosts": 25,
         }
 
         assert info.field_name is not None
@@ -474,11 +509,12 @@ def json_to_data(file: str) -> ParseConfig:
         )
         return ParseConfig()
 
-    except ValidationError:
+    except ValidationError as error:
         print(
             f"\n{Color.ORANGE.value}[WARN] "
             f"{Color.RED.value}(config: {file})"
             f"{Color.RST.value} Invalid configuration\n"
+            f"{error.errors()[0]['msg']}\n"
             f"{Color.MAGENTA.value}[Default value] "
             f"{Color.GREEN.value}Default configuration loaded"
         )
