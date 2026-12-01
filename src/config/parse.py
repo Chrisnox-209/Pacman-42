@@ -459,22 +459,6 @@ class ParseConfig(BaseModel):
 
         return value
 
-    @field_validator("perfect", mode="before")
-    @classmethod
-    def check_perfect(cls, value: Any) -> bool:
-        """Ensure imperfect maze generation by returning False."""
-        if value is not False:
-            print(
-                f"\n{Color.ORANGE.value}[WARN] "
-                f"{Color.RED.value}(perfect: {value})"
-                f"{Color.RST.value} Perfect must be False\n"
-                f"{Color.MAGENTA.value}[Default value] "
-                f"{Color.GREEN.value}perfect = False"
-            )
-            return False
-
-        return value
-
 
 def json_to_data(file: str) -> ParseConfig:
     """Read a commented JSON configuration with validation fallbacks."""

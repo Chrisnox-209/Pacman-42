@@ -81,13 +81,13 @@ def create_game(config: ParseConfig, level_number: int = 1,
     if game_state.level == 1:
         generator: Any = MazeGenerator(
             size=(level.width, level.height),
-            perfect=config.perfect,
+            perfect=False,
             seed=config.seed,
         )
     else:
         generator = MazeGenerator(
             size=(level.width, level.height),
-            perfect=config.perfect,
+            perfect=False,
         )
 
     maze: list[list[int]] = generator.maze
