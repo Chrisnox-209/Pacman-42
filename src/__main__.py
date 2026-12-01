@@ -50,16 +50,16 @@ def main(file_config: str | None) -> None:
                 Path(sys.executable).resolve().parent / file_score.name
             )
             config.highscore_filename = file_score
+        if file_config is not None:
+            if file_score.resolve() == Path(file_config).resolve():
+                raise ValueError("The highscore path is "
+                                 "the configuration file")
         file_score.parent.mkdir(parents=True, exist_ok=True)
         if file_score.is_dir():
             raise ValueError("The highscore path is a directory")
         scores = highscore_to_data(
             file_score, create_if_missing=packaged
         )
-        if file_config is not None:
-            if file_score.resolve() == Path(file_config).resolve():
-                raise ValueError("The highscore path is "
-                                 "the configuration file")
     except ValidationError as error:
         print(f"\n{Color.RED.value}[ERROR FILE SCORE]"
               f"{Color.ORANGE.value}",
@@ -72,6 +72,16 @@ def main(file_config: str | None) -> None:
             config.highscore_filename = (
                 Path(sys.executable).resolve().parent / "scores.json"
             )
+        if file_config is not None:
+            config_path = Path(file_config).resolve()
+            file_score = config.highscore_filename
+            suffix = 1
+            while file_score.resolve() == config_path:
+                file_score = file_score.with_name(
+                    f"pacman-scores-{suffix}.json"
+                )
+                suffix += 1
+            config.highscore_filename = file_score
         print(f"{Color.ORANGE.value}[WARN FILE SCORE]"
               f"{Color.RST.value} {error}\n"
               f"Default highscore file: {config.highscore_filename}")
