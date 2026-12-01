@@ -456,7 +456,15 @@ class ParseConfig(BaseModel):
                 f"{Color.GREEN.value}seed = 42"
             )
             return 42
-
+        if value <= 0:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}(seed: {value})"
+                f"{Color.RST.value} the seed must be greater than 0\n"
+                f"{Color.MAGENTA.value}[Default value] "
+                f"{Color.GREEN.value}seed = 42"
+            )
+            return 42
         return value
 
 
