@@ -75,16 +75,16 @@ make install
 make run
 ```
 
-`make install` exécute `uv sync`. `make run` démarre l'application avec le fichier `config.json` du dépôt :
+`make install` exécute `uv sync`. La commande suivante est équivalente à `make run`.
 
 ```bash
-uv run python -m src config.json
+uv run python pac-man.py config.json
 ```
 
-Tu peux utiliser un autre fichier de configuration en appelant directement le module :
+Pour utiliser un autre fichier de configuration, remplace `config.json` par son chemin.
 
 ```bash
-uv run python -m src my-config.json
+uv run python pac-man.py my-config.json
 ```
 
 Le projet déclare également une commande Python nommée `pacman-42` :
@@ -93,7 +93,7 @@ Le projet déclare également une commande Python nommée `pacman-42` :
 uv run pacman-42 config.json
 ```
 
-**En mode sources/CLI, un argument correspondant au fichier de configuration est obligatoire.** Si ce fichier est absent ou contient du JSON incorrect, le chargeur est conçu pour utiliser les valeurs par défaut en affichant un avertissement explicatif.
+**Le lanceur source attend un seul argument**, le chemin d'un fichier de configuration JSON. Une fois l'environnement du projet activé, lance directement `python3 pac-man.py config.json`. Si le fichier est absent ou contient du JSON invalide, le jeu affiche un avertissement et utilise la configuration intégrée.
 
 ### Autres commandes du Makefile
 
@@ -103,7 +103,7 @@ uv run pacman-42 config.json
 | `make run` ou `make` | Lance le jeu depuis les sources avec `config.json`. |
 | `make lint` | Exécute mypy et flake8. |
 | `make lint-strict` | Lance les vérifications strictes configurées. |
-| `make debug` | Exécute `uv run python3 -m pdb -m src $(CONFIG)` ; saisir `c` dans le débogueur pour continuer. |
+| `make debug` | Exécute `uv run python3 -m pdb pac-man.py config.json`. Saisis `c` dans le débogueur pour continuer. |
 | `make clean` | Supprime les caches de développement et l'environnement virtuel. |
 | `make build` | Construit l'exécutable natif et crée une archive ZIP Linux ou macOS. |
 
@@ -144,14 +144,14 @@ Le fichier de configuration principal en développement est [`config.json`](conf
   # Les lignes commençant par # sont ignorées par le chargeur du jeu.
   "highscore_filename": "scores.json",
   "lives": 3,
-  "pacgum": 42,
-  "speed_player": 40,
+  "pacgum": 100,
+  "speed_player": 100,
   "speed_ghosts": 25,
   "points_per_pacgum": 10,
   "points_per_super_pacgum": 50,
-  "points_per_ghost": 200,
+  "points_per_ghost": 15,
   "time_respawn_ghost": 3,
-  "seed": 42,
+  "seed": 42
 }
 ```
 
@@ -163,30 +163,33 @@ La clé `levels` peut être omise pour utiliser les dix niveaux intégrés par d
 
 ### Référence des paramètres
 
-La colonne **Valeur par défaut** correspond aux valeurs utilisées par `ParseConfig()` lorsqu’un paramètre est absent ou remplacé par sa valeur de secours. La colonne **`config.json` du dépôt** représente le fichier versionné ; les modifications locales de test peuvent différer.
+La colonne **Valeur par défaut** indique les valeurs utilisées par `ParseConfig()`. La colonne **`config.json` du dépôt** indique les valeurs du fichier versionné.
 
 | Clé | Valeur par défaut | `config.json` du dépôt | Description |
 | --- | --- | --- | --- |
 | `highscore_filename` | `scores.json` | `scores.json` | Chemin du fichier JSON des meilleurs scores. |
 | `levels` | 10 niveaux prédéfinis | 10 niveaux configurés | Dimensions des labyrinthes, durée du mode effrayé et temps limite par niveau. |
 | `lives` | `3` | `3` | Nombre de vies au départ. |
-| `speed_player` | `100` | `40` | Vitesse du joueur, de 1 à 100 % de la vitesse de base. |
-| `speed_ghosts` | `90` | `25` | Vitesse des fantômes, de 1 à 100 % de la vitesse de base. |
+| `speed_player` | `100` | `100` | Vitesse du joueur, de 1 à 100 % de la vitesse de base. |
+| `speed_ghosts` | `25` | `25` | Vitesse des fantômes, de 1 à 100 % de la vitesse de base. |
 | `time_respawn_ghost` | `3` | `3` | Temps d'attente en secondes avant la réactivation d'un fantôme mangé. |
-| `pacgum` | `100` | `42` | Pourcentage des cases admissibles contenant une Pac-Gum normale. |
+| `pacgum` | `100` | `100` | Pourcentage des cases admissibles contenant une Pac-Gum normale. |
 | `points_per_pacgum` | `1` | `10` | Points gagnés avec une Pac-Gum. |
 | `points_per_super_pacgum` | `10` | `50` | Points gagnés avec une Super Pac-Gum. |
-| `points_per_ghost` | `15` | `200` | Points gagnés en mangeant un fantôme effrayé. |
-| `seed` | `42` | `42` | Seed de génération reproductible du premier niveau. |
-| `levels[].level_max_time` | `90` pour chaque niveau par défaut | `90` à `145` | Temps limite en secondes, propre à chaque niveau ; plage autorisée : 90–180. |
+| `points_per_ghost` | `15` | `15` | Points gagnés en mangeant un fantôme effrayé. |
+| `seed` | `42` | `42` | Graine entière positive pour reproduire le premier labyrinthe. |
+| `levels[].width` | 20 à 40 cases | 20 à 40 cases | Largeur du labyrinthe. Valeurs acceptées de 10 à 43 cases. |
+| `levels[].height` | 20 cases | 20 cases | Hauteur du labyrinthe. Valeurs acceptées de 10 à 20 cases. |
+| `levels[].escape_time` | 1 à 6 s | 1 à 6 s | Durée pendant laquelle les fantômes sont comestibles après une Super Pac-Gum. Valeurs acceptées de 0 à 10 s. |
+| `levels[].level_max_time` | 90 à 175 s | 90 à 175 s | Temps limite du niveau. Valeurs acceptées de 90 à 180 s. |
 
-Les vitesses utilisent une base de **10 cases par seconde** : `100` correspond à 10 cases/s, `40` à 4 cases/s et `25` à 2,5 cases/s. Ce sont des cadences visées ; la cadence réelle dépend de la boucle de jeu.
+Les vitesses sont des pourcentages d'une cadence de base de **10 cases par seconde**. Avec les valeurs intégrées, Pac-Man se déplace jusqu'à 10 cases/s et les fantômes jusqu'à 2,5 cases/s.
 
-Les dimensions des niveaux intégrés vont de **20×20** à **40×20**. La durée du mode effrayé est définie par `escape_time` pour chaque niveau. Elle vaut actuellement **0 seconde au niveau 10** : les super-gommes rapportent des points, mais leur effet de vulnérabilité expire immédiatement.
+Les dix niveaux ont des délais de **90, 100, 110, 115, 125, 135, 140, 150, 160 et 175 secondes**. Au niveau 10, une Super Pac-Gum rend les fantômes comestibles pendant **une seconde**.
 
-`level_max_time` se place dans chaque objet de niveau, et non à la racine. La partie se termine lorsque le temps restant atteint zéro.
+Place `level_max_time` dans chaque objet de niveau. La partie se termine lorsque le temps restant atteint zéro.
 
-Les champs inconnus sont ignorés par Pydantic. Les valeurs manquantes ou invalides sont traitées par la validation et les valeurs de remplacement du parseur ; certaines combinaisons incorrectes de niveaux ou de paramètres réinitialisent actuellement l'ensemble de la configuration, plutôt que le seul champ concerné.
+Les paramètres absents prennent leur valeur par défaut et les clés inconnues sont ignorées. Une graine nulle, négative ou d'un autre type qu'un entier déclenche un avertissement et revient à `42`. Si un niveau est invalide, le jeu recharge la liste de niveaux intégrée. Si la validation de la configuration échoue, le jeu affiche un avertissement et recharge la configuration intégrée.
 
 ## Système de meilleurs scores
 
@@ -209,9 +212,9 @@ Le format est vérifié par les modèles `ParseScore` et `ParseHighScore` du fic
 - Depuis les sources, un fichier manquant charge une liste vide en mémoire et est créé lors de la première sauvegarde réussie. L'exécutable packagé crée le fichier manquant avec un classement vide au démarrage, sans afficher d'avertissement.
 - Un fichier vide ou mal formé est pris en charge sans faire planter le chargeur.
 
-Le chemin vient de `highscore_filename` (normalement `scores.json`). Depuis les sources, les chemins relatifs sont résolus depuis le dossier de travail courant ; les chemins absolus sont utilisés tels quels. L'exécutable packagé utilise uniquement le nom du fichier de ce paramètre et le place à côté de l'exécutable, par exemple `Pacman-42/scores.json`. Le chargement et la sauvegarde utilisent ce même fichier, quel que soit le dossier depuis lequel le jeu est lancé.
+Le chemin est défini par `highscore_filename`, qui vaut `scores.json` par défaut. Depuis les sources, les chemins relatifs sont résolus depuis le dossier de travail courant. Le jeu packagé reprend le nom du fichier indiqué et stocke le classement à côté de l'exécutable. Le jeu utilise le chemin retenu pour charger et sauvegarder le classement.
 
-Un nom de fichier invalide ou un échec de préparation du dossier des scores déclenche un avertissement et un retour à `scores.json`. Dans le jeu packagé, ce fichier de secours reste également à côté de l'exécutable.
+Si le chemin du classement pointe vers la configuration ou si sa préparation échoue, le jeu affiche un avertissement et utilise `scores.json`. Si ce chemin pointe aussi vers la configuration, le jeu essaie `pacman-scores-1.json`, `pacman-scores-2.json` et ainsi de suite jusqu'à trouver un autre chemin. Dans le jeu packagé, le fichier de secours se trouve à côté de l'exécutable.
 
 **Pourquoi JSON ?** Ce format est lisible, facile à vérifier pendant une évaluation, cohérent avec la configuration et ne nécessite aucun service de base de données.
 
@@ -357,7 +360,7 @@ Ou indique explicitement un fichier de configuration JSON :
 
 Cette commande suppose que le terminal se trouve à la racine du dépôt. Depuis un autre dossier, tu peux fournir le chemin absolu vers le fichier de configuration.
 
-L'archive ne contient pas `config.json`. Pour utiliser des réglages personnalisés après extraction, place ton fichier de configuration dans le dossier `Pacman-42/` extrait et lance `./Pacman-42 config.json`, ou fournis un chemin absolu. Sans argument, l'exécutable utilise les valeurs internes décrites dans [Configuration](#configuration), notamment les vitesses joueur/fantômes de `100`/`90`, contre `40`/`25` dans le `config.json` du dépôt.
+Pour utiliser des réglages personnalisés après extraction, fournis ton propre fichier JSON. Lance `./Pacman-42 config.json` depuis le dossier contenant les deux fichiers ou indique le chemin absolu de la configuration.
 
 L'exécutable correspond au système d'exploitation et à l'architecture utilisés pour le construire. Pour créer le paquet macOS, lance `make build` sur un Mac ; une construction Linux ne peut pas être exécutée directement sur macOS. Cela correspond au [fonctionnement de PyInstaller par plateforme](https://pyinstaller.org/en/stable/operating-mode.html). Le script prend en charge Linux et macOS ; le packaging Windows n'est pas inclus.
 
@@ -382,8 +385,7 @@ Ces fichiers documentent le suivi des tâches et l'organisation de l'équipe. Le
 1. Le panneau de triche recouvre actuellement le HUD.
 2. La taille des cases dépend de l’écran, sans ajustement au nombre de colonnes du niveau ; les grands labyrinthes peuvent dépasser sur certains formats d’écran.
 3. `render_text()` assemble encore les lettres dans une image intermédiaire ; l’affichage direct des lettres reste à intégrer dans le cadre du travail sur les équivalents MLX.
-4. Certaines valeurs incorrectes réinitialisent toute la configuration au lieu du seul paramètre concerné.
-5. Aucun lien de téléchargement sur une plateforme de jeu n'est encore documenté ; chaque archive distribuée doit encore être validée sur une autre machine utilisant le système cible.
+4. Aucun lien de téléchargement sur une plateforme de jeu n'est encore documenté. Chaque archive distribuée doit encore être validée sur une autre machine utilisant le système cible.
 
 ## Ressources et utilisation de l'IA
 

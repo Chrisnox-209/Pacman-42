@@ -75,16 +75,16 @@ make install
 make run
 ```
 
-`make install` runs `uv sync`. `make run` executes the application with the repository's `config.json`:
+`make install` runs `uv sync`. The following command is equivalent to `make run`.
 
 ```bash
-uv run python -m src config.json
+uv run python pac-man.py config.json
 ```
 
-You can provide another configuration file by calling the module directly:
+Replace `config.json` with the path to another configuration file.
 
 ```bash
-uv run python -m src my-config.json
+uv run python pac-man.py my-config.json
 ```
 
 The installed command-line entry point is also defined as `pacman-42`:
@@ -93,7 +93,7 @@ The installed command-line entry point is also defined as `pacman-42`:
 uv run pacman-42 config.json
 ```
 
-**Source/CLI usage requires one configuration-file argument.** If the file is missing or has malformed JSON, the loader is designed to fall back to defaults with an explanatory warning.
+**The source launcher requires one argument**, the path to a JSON configuration file. With the project environment active, run `python3 pac-man.py config.json` directly. The loader warns and uses the built-in configuration if the file is missing or contains malformed JSON.
 
 ### Other Makefile commands
 
@@ -103,7 +103,7 @@ uv run pacman-42 config.json
 | `make run` or `make` | Launch the source game using `config.json`. |
 | `make lint` | Run mypy and flake8. |
 | `make lint-strict` | Run the stricter configured checks. |
-| `make debug` | Run `uv run python3 -m pdb -m src $(CONFIG)`; type `c` at the debugger prompt to continue. |
+| `make debug` | Run `uv run python3 -m pdb pac-man.py config.json`. Type `c` at the debugger prompt to continue. |
 | `make clean` | Remove development caches and the virtual environment. |
 | `make build` | Build the native executable and create a Linux or macOS ZIP archive. |
 
@@ -144,14 +144,14 @@ The main development configuration is [`config.json`](config.json). Its format i
   # Lines beginning with # are ignored by the game's config loader.
   "highscore_filename": "scores.json",
   "lives": 3,
-  "pacgum": 42,
-  "speed_player": 40,
+  "pacgum": 100,
+  "speed_player": 100,
   "speed_ghosts": 25,
   "points_per_pacgum": 10,
   "points_per_super_pacgum": 50,
-  "points_per_ghost": 200,
+  "points_per_ghost": 15,
   "time_respawn_ghost": 3,
-  "seed": 42,
+  "seed": 42
 }
 ```
 
@@ -163,30 +163,33 @@ The `levels` key may be omitted to use the built-in list of ten levels. If suppl
 
 ### Configuration reference
 
-The **built-in default** is the value used by `ParseConfig()` when a setting is omitted or replaced by its fallback. The **tracked file** column describes the versioned `config.json`; local test edits may differ.
+The **built-in default** column shows the values used by `ParseConfig()`. The **tracked file** column shows the values in the versioned `config.json`.
 
 | Key | Built-in default | Tracked `config.json` | Description |
 | --- | --- | --- | --- |
 | `highscore_filename` | `scores.json` | `scores.json` | Path to highscore JSON data. |
 | `levels` | 10 predefined levels | 10 configured levels | Maze dimensions, frightened duration, and time limit for each level. |
 | `lives` | `3` | `3` | Starting lives. |
-| `speed_player` | `100` | `40` | Player speed, from 1 to 100% of the base speed. |
-| `speed_ghosts` | `90` | `25` | Ghost speed, from 1 to 100% of the base speed. |
+| `speed_player` | `100` | `100` | Player speed, from 1 to 100% of the base speed. |
+| `speed_ghosts` | `25` | `25` | Ghost speed, from 1 to 100% of the base speed. |
 | `time_respawn_ghost` | `3` | `3` | Delay in seconds before an eaten ghost becomes active again at its corner. |
-| `pacgum` | `100` | `42` | Percentage of eligible cells receiving a regular Pac-Gum. |
+| `pacgum` | `100` | `100` | Percentage of eligible cells receiving a regular Pac-Gum. |
 | `points_per_pacgum` | `1` | `10` | Points for a regular Pac-Gum. |
 | `points_per_super_pacgum` | `10` | `50` | Points for a Super Pac-Gum. |
-| `points_per_ghost` | `15` | `200` | Points for eating a frightened ghost. |
-| `seed` | `42` | `42` | Reproducible maze seed for level 1. |
-| `levels[].level_max_time` | `90` for each default level | `90` to `145` | Time limit in seconds, configured separately for each level; accepted range: 90–180. |
+| `points_per_ghost` | `15` | `15` | Points for eating a frightened ghost. |
+| `seed` | `42` | `42` | Positive integer seed for the first maze. |
+| `levels[].width` | 20–40 cells | 20–40 cells | Maze width. Accepted range is 10–43 cells. |
+| `levels[].height` | 20 cells | 20 cells | Maze height. Accepted range is 10–20 cells. |
+| `levels[].escape_time` | 1–6 s | 1–6 s | How long ghosts are edible after a Super Pac-Gum. Accepted range is 0–10 s. |
+| `levels[].level_max_time` | 90–175 s | 90–175 s | Level time limit. Accepted range is 90–180 s. |
 
-Speeds use a base of **10 cells per second**: `100` means 10 cells/s, `40` means 4 cells/s, and `25` means 2.5 cells/s. These are target movement rates; actual timing depends on the game loop.
+Movement speed is a percentage of **10 cells per second**. With the built-in settings, Pac-Man moves at up to 10 cells/s and ghosts at up to 2.5 cells/s.
 
-The built-in level dimensions range from **20×20** to **40×20**. Frightened duration is configured separately with `escape_time`. It is currently **0 seconds at level 10**, so power pellets award points but their frightened effect expires immediately.
+The ten level time limits are **90, 100, 110, 115, 125, 135, 140, 150, 160, and 175 seconds**. At level 10, a Super Pac-Gum makes ghosts edible for **one second**.
 
-`level_max_time` belongs inside each level object, not at the root. Reaching zero remaining time ends the game.
+Set `level_max_time` inside each level object. Reaching zero remaining time ends the game.
 
-Unrecognized fields are ignored by Pydantic. Invalid or missing configuration values are handled by the parser's validation and fallback logic; some invalid level/settings combinations currently reset the whole configuration rather than only the affected field.
+Missing settings use their built-in defaults, and unknown keys are ignored. A seed that is zero, negative, or a non-integer produces a warning and falls back to `42`. An invalid level entry reloads the built-in level list. If the configuration fails validation as a whole, the game warns and loads the built-in configuration.
 
 ## Highscore System
 
@@ -209,9 +212,9 @@ The format is validated by `ParseScore` and `ParseHighScore` in `src/config/pars
 - In source runs, a missing file loads an empty list in memory and is created when a score is successfully saved. The packaged executable creates a missing file with an empty ranking at startup, without displaying a warning.
 - An empty or malformed file is handled without crashing the loader.
 
-The file path comes from `highscore_filename` (normally `scores.json`). In source runs, relative paths are resolved from the current working directory; absolute paths are used as provided. The packaged executable uses only the filename from this setting and stores it beside the executable, for example `Pacman-42/scores.json`. Loading and saving use that same file, regardless of the directory from which the game is launched.
+The file path comes from `highscore_filename`, which defaults to `scores.json`. When running from source, relative paths are resolved from the current working directory. The packaged game takes the filename from this setting and stores the ranking beside the executable. The game uses the selected path to load and save the ranking.
 
-Invalid filenames or failures to prepare the configured score directory fall back to `scores.json` with a warning. In the packaged game, this fallback also stays beside the executable.
+If the score path points to the configuration file or cannot be prepared, the game warns and falls back to `scores.json`. If that path also points to the configuration file, it tries `pacman-scores-1.json`, `pacman-scores-2.json`, and so on until it finds a different path. In the packaged game, the fallback stays beside the executable.
 
 **Why JSON?** It is readable, easy to inspect during peer review, integrates with the configuration approach, and does not require a database service.
 
@@ -357,7 +360,7 @@ Or explicitly provide a JSON configuration file:
 
 The above example assumes your current directory is the repository root. You can provide an absolute configuration path when launching from elsewhere.
 
-The archive does not include `config.json`. To use custom settings after extraction, place your configuration file in the extracted `Pacman-42/` directory and run `./Pacman-42 config.json`, or provide an absolute path. Without an argument, the executable uses the built-in defaults documented in [Configuration](#configuration), including player/ghost speeds of `100`/`90`, compared with `40`/`25` in the repository's `config.json`.
+To use custom settings after extraction, supply your own JSON file. Run `./Pacman-42 config.json` from the directory containing both files or pass an absolute path to the configuration.
 
 The executable targets the operating system and architecture used to build it. To create the macOS package, run `make build` on a Mac; a Linux build cannot run directly on macOS. This follows [PyInstaller's platform-specific build model](https://pyinstaller.org/en/stable/operating-mode.html). The script supports Linux and macOS; Windows packaging is not included.
 
@@ -382,8 +385,7 @@ These files document task tracking and team organization. Acceptance-test result
 1. The cheat panel currently covers the HUD.
 2. Cell size follows the screen size without accounting for each level’s column count; large mazes may exceed some screen formats.
 3. `render_text()` still composes letters into an intermediate image; direct character drawing remains part of the MLX-equivalence work.
-4. Some invalid settings reset the whole configuration instead of just the affected field.
-5. A gaming-platform download link is not yet documented; each distributed archive still needs validation on another machine with its target operating system.
+4. A gaming-platform download link is not yet documented. Each distributed archive still needs validation on another machine with its target operating system.
 
 ## Resources and AI Usage
 
