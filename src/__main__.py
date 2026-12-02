@@ -73,7 +73,7 @@ def main(file_config: str | None) -> None:
                 Path(sys.executable).resolve().parent / "scores.json"
             )
         if file_config is not None:
-            config_path = Path(file_config).resolve()
+            config_path: Path = Path(file_config).resolve()
             file_score = config.highscore_filename
             suffix = 1
             while file_score.resolve() == config_path:
