@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
 
-RED='\033[0;31m'
+MAGENTA='\033[1;95m'
 GREEN='\033[1;32m'
 RST='\033[0m'
 
@@ -14,11 +14,11 @@ case "$(uname -s)" in
         ;;
 esac
 
-echo -e "\n${RED}=== installing PyInstaller ... ===${RST}\n"
+echo -e "\n${MAGENTA}=== installing PyInstaller ... ===${RST}\n"
 uv sync
 uv pip install --python .venv/bin/python "pyinstaller==6.22.3"
 
-echo -e "\n${RED}=== building the executable ... ===${RST}\n"
+echo -e "\n${MAGENTA}=== building the executable ... ===${RST}\n"
 .venv/bin/pyinstaller \
     --noconfirm \
     --clean \
