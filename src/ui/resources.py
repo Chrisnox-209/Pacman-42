@@ -58,8 +58,8 @@ def create_display() -> tuple[pygame.Surface, FontSet, PacmanImages]:
         int(screen_width * 0.85), int(screen_height * 0.85)
     )
 
-    icon: pygame.Surface = pygame.image.load("assets/icon.png")
-    pygame.display.set_icon(icon)   
+    icon: pygame.Surface = pygame.image.load(ASSETS_FOLDER / "icon.png")
+    pygame.display.set_icon(icon)
     screen = pygame.display.set_mode(window_size)
     pygame.display.set_caption(WINDOW_TITLE)
     WINDOW_WIDTH, WINDOW_HEIGHT = screen.get_size()
