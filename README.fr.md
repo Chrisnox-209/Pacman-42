@@ -181,7 +181,7 @@ La colonne **Valeur par défaut** indique les valeurs utilisées par `ParseConfi
 | `levels[].width` | 20 à 40 cases | 20 à 40 cases | Largeur du labyrinthe. Valeurs acceptées de 10 à 43 cases. |
 | `levels[].height` | 20 cases | 20 cases | Hauteur du labyrinthe. Valeurs acceptées de 10 à 20 cases. |
 | `levels[].escape_time` | 1 à 6 s | 1 à 6 s | Durée pendant laquelle les fantômes sont comestibles après une Super Pac-Gum. Valeurs acceptées de 0 à 10 s. |
-| `levels[].level_max_time` | 90 à 175 s | 90 à 175 s | Temps limite du niveau. Valeurs acceptées de 90 à 180 s. |
+| `levels[].level_max_time` | 90 à 600 s | 90 à 600 s | Temps limite du niveau. Valeurs acceptées de 90 à 180 s. |
 
 Les vitesses sont des pourcentages d'une cadence de base de **10 cases par seconde**. Avec les valeurs intégrées, Pac-Man se déplace jusqu'à 10 cases/s et les fantômes jusqu'à 2,5 cases/s.
 

@@ -181,7 +181,7 @@ The **built-in default** column shows the values used by `ParseConfig()`. The **
 | `levels[].width` | 20–40 cells | 20–40 cells | Maze width. Accepted range is 10–43 cells. |
 | `levels[].height` | 20 cells | 20 cells | Maze height. Accepted range is 10–20 cells. |
 | `levels[].escape_time` | 1–6 s | 1–6 s | How long ghosts are edible after a Super Pac-Gum. Accepted range is 0–10 s. |
-| `levels[].level_max_time` | 90–175 s | 90–175 s | Level time limit. Accepted range is 90–180 s. |
+| `levels[].level_max_time` | 90–600 s | 90–600 s | Level time limit. Accepted range is 90–180 s. |
 
 Movement speed is a percentage of **10 cells per second**. With the built-in settings, Pac-Man moves at up to 10 cells/s and ghosts at up to 2.5 cells/s.
 
