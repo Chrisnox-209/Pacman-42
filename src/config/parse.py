@@ -384,7 +384,6 @@ class ParseConfig(BaseModel):
 
         return value
 
-
     @field_validator("levels", mode="before")
     @classmethod
     def check_levels(cls, value: Any) -> list[LevelConfig]:
