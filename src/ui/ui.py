@@ -10,7 +10,7 @@ from src.models.game import GameState, Player
 from src.models.ghost import Ghost
 from src.gameplay.interface import create_game
 from . import resources
-from .drawing import draw_cheat_menu, draw_game, render_text
+from .drawing import draw_cheat_menu, draw_game, draw_text, text_size
 from .resources import scaled
 from .screens import draw_screen, handle_key
 from .window import GameWindow as GameWindow
@@ -211,21 +211,19 @@ def wrapper(
                 scores,
             )
             if current_screen == "game_over":
-                name_image = render_text(
-                    window.fonts["text"], f"Name: {window.player_name}"
-                )
-                width, _ = name_image.get_size()
-                window.screen.blit(
-                    name_image,
+                name_text = f"Name: {window.player_name}"
+                width, _ = text_size(window.fonts["text"], name_text)
+                draw_text(
+                    window.screen, window.fonts["text"], name_text,
                     ((resources.WINDOW_WIDTH - width) // 2, scaled(390)),
                 )
                 if window.score_error:
-                    error_image = render_text(
+                    error_width, _ = text_size(
                         window.fonts["text"], window.score_error
                     )
-                    error_width, _ = error_image.get_size()
-                    window.screen.blit(
-                        error_image,
+                    draw_text(
+                        window.screen, window.fonts["text"],
+                        window.score_error,
                         (
                             (resources.WINDOW_WIDTH - error_width) // 2,
                             scaled(440),

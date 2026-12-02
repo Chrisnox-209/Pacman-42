@@ -8,18 +8,29 @@ from . import resources
 from .resources import BitmapFont, FontSet, PacmanImages, scaled
 
 
-def render_text(font: BitmapFont, text: str) -> pygame.Surface:
-    """Build a text image using the loaded characters."""
+def text_size(font: BitmapFont, text: str) -> tuple[int, int]:
+    """Return the dimensions of text using the current letter spacing."""
     width, height = font[" "].get_size()
+    return max(1, (len(text) - 1) * scaled(14) + width), height
+
+
+def draw_text(
+    screen: pygame.Surface,
+    font: BitmapFont,
+    text: str,
+    position: tuple[int, int],
+    centered: bool = False,
+) -> None:
+    """Draw letters directly on the screen, optionally around a center."""
+    x, y = position
+    if centered:
+        width, height = text_size(font, text)
+        x -= width // 2
+        y -= height // 2
     spacing = scaled(14)
-    image = pygame.Surface(
-        (max(1, (len(text) - 1) * spacing + width), height),
-        pygame.SRCALPHA,
-    )
     for index, character in enumerate(text):
         letter = font.get(character, font["?"])
-        image.blit(letter, (index * spacing, 0))
-    return image
+        screen.blit(letter, (x + index * spacing, y))
 
 
 def draw_centered(
@@ -141,12 +152,12 @@ def draw_hud(
     )
 
     for label, value, x in stats:
-        screen.blit(
-            render_text(fonts["text"], label),
+        draw_text(
+            screen, fonts["text"], label,
             (resources.WINDOW_WIDTH * x // 800, scaled(15)),
         )
-        screen.blit(
-            render_text(fonts["text"], value),
+        draw_text(
+            screen, fonts["text"], value,
             (resources.WINDOW_WIDTH * x // 800, scaled(42)),
         )
 
@@ -161,8 +172,7 @@ def draw_cheat_menu(
     """Display cheat controls and their interface states."""
     screen.blit(resources.HUD_IMAGE, (0, 0))
 
-    title = render_text(fonts["title"], "CHEATS")
-    screen.blit(title, (scaled(28), scaled(15)))
+    draw_text(screen, fonts["title"], "CHEATS", (scaled(28), scaled(15)))
 
     noclip_status = "ON" if noclip else "OFF"
     invincible_status = "ON" if invincible else "OFF"
@@ -174,8 +184,7 @@ def draw_cheat_menu(
         f"I:Invincible {invincible_status}"
     )
 
-    image = render_text(fonts["text"], text)
-    screen.blit(image, (scaled(28), scaled(42)))
+    draw_text(screen, fonts["text"], text, (scaled(28), scaled(42)))
 
 
 def get_player_facing(direction: tuple[int, int]) -> str:
