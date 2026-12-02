@@ -33,7 +33,7 @@ echo -e "\n${GREEN}╭───────────────────�
 echo -e "│   ✔ Pacman-42 has been successfully compiled !    │"
 echo -e "╰───────────────────────────────────────────────────╯${RST}\n"
 
-echo -e "\n${RED}=== Copying package files ... ===${RST}\n"
+echo -e "\n${MAGENT}=== Copying package files ... ===${RST}\n"
 
 cp .packaging/INSTRUCTIONS.txt dist/Pacman-42/
 
