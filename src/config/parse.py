@@ -178,7 +178,7 @@ class LevelConfig(BaseModel):
                 f"{Color.RST.value} level_max_time must be >= 90"
             )
 
-        if value > 180:
+        if value > 600:
             raise ValueError(
                 f"\n{Color.BLUE.value}[INFO]"
                 f"{Color.RST.value} level_max_time must be <= 180"

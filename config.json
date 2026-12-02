@@ -5,68 +5,68 @@
 	        "width": 20,
 	        "height": 20,
 			"escape_time": 6,
-			"level_max_time": 90
+			"level_max_time": 160
 	    },
 	    {
 	        "width": 22,
 	        "height": 20,
 			"escape_time": 5,
-			"level_max_time": 100
+			"level_max_time": 185
 	    },
 	    {
 	        "width": 24,
 	        "height": 20,
 			"escape_time": 4,
-			"level_max_time": 110
+			"level_max_time": 210
 	    },
 	    {
 	        "width": 26,
 	        "height": 20,
 			"escape_time": 3,
-			"level_max_time": 115
+			"level_max_time": 220
 	    },
 	    {
 	        "width": 28,
 	        "height": 20,
 			"escape_time": 2,
-			"level_max_time": 125
+			"level_max_time": 235
 	    },
 	    {
 	        "width": 30,
 	        "height": 20,
 			"escape_time": 5,
-			"level_max_time": 135
+			"level_max_time": 250
 	    },
 	    {
 	        "width": 32,
 	        "height": 20,
 			"escape_time": 2,
-			"level_max_time": 140
+			"level_max_time": 270
 	    },
 	    {
 	        "width": 34,
 	        "height": 20,
 			"escape_time": 2,
-			"level_max_time": 150
+			"level_max_time": 285
 	    },
 	    {
 	        "width": 36,
 	        "height": 20,
 			"escape_time": 1,
-			"level_max_time": 160
+			"level_max_time": 310
 	    },
 	    {
 	        "width": 40,
 	        "height": 20,
 			"escape_time": 1,
-			"level_max_time": 175
+			"level_max_time": 340
 	    }
 	],
     "lives": 3,
-    "speed_player": 100,
+    "speed_player": 50,
     "speed_ghosts": 25,
 	"time_respawn_ghost": 3,
-	"pacgum": 100,
+	"pacgum": 42,
     "points_per_pacgum": 10,
     "points_per_super_pacgum": 50,
     "points_per_ghost": 15,
