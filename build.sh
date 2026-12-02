@@ -24,6 +24,7 @@ echo -e "\n${RED}=== building the executable ... ===${RST}\n"
     --clean \
     --onedir \
     --name Pacman-42 \
+	--icon "assets/icon.png" \
     --paths . \
     --add-data "assets:assets" \
     src/__main__.py
