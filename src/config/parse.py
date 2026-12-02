@@ -190,16 +190,16 @@ class LevelConfig(BaseModel):
 def default_levels() -> list[LevelConfig]:
     """Return the ten default level configurations."""
     return [
-        LevelConfig(width=20, height=20, escape_time=6, level_max_time=90),
-        LevelConfig(width=22, height=20, escape_time=5, level_max_time=100),
-        LevelConfig(width=24, height=20, escape_time=4, level_max_time=110),
-        LevelConfig(width=26, height=20, escape_time=3, level_max_time=115),
-        LevelConfig(width=28, height=20, escape_time=2, level_max_time=125),
-        LevelConfig(width=30, height=20, escape_time=5, level_max_time=135),
-        LevelConfig(width=32, height=20, escape_time=2, level_max_time=140),
-        LevelConfig(width=34, height=20, escape_time=2, level_max_time=150),
-        LevelConfig(width=36, height=20, escape_time=1, level_max_time=160),
-        LevelConfig(width=40, height=20, escape_time=1, level_max_time=175),
+        LevelConfig(width=20, height=20, escape_time=6, level_max_time=160),
+        LevelConfig(width=22, height=20, escape_time=5, level_max_time=185),
+        LevelConfig(width=24, height=20, escape_time=4, level_max_time=210),
+        LevelConfig(width=26, height=20, escape_time=3, level_max_time=220),
+        LevelConfig(width=28, height=20, escape_time=2, level_max_time=235),
+        LevelConfig(width=30, height=20, escape_time=5, level_max_time=250),
+        LevelConfig(width=32, height=20, escape_time=2, level_max_time=270),
+        LevelConfig(width=34, height=20, escape_time=2, level_max_time=285),
+        LevelConfig(width=36, height=20, escape_time=1, level_max_time=310),
+        LevelConfig(width=40, height=20, escape_time=1, level_max_time=340),
     ]
 
 
@@ -209,7 +209,7 @@ class ParseConfig(BaseModel):
     highscore_filename: Path = Path("scores.json")
     levels: list[LevelConfig] = Field(default_factory=default_levels)
     lives: int = 3
-    speed_player: int = 100
+    speed_player: int = 50
     speed_ghosts: int = 25
     time_respawn_ghost: int = 3
     pacgum: int = 100
@@ -404,7 +404,7 @@ class ParseConfig(BaseModel):
     ) -> int:
         """Validate movement speed or use the default for the field."""
         defaults: dict[str, int] = {
-            "speed_player": 100,
+            "speed_player": 50,
             "speed_ghosts": 25,
         }
 
