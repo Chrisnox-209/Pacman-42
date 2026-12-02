@@ -107,82 +107,146 @@ def save_highscore(
 
 
 class LevelConfig(BaseModel):
-    """Validate maze dimensions and frightened duration for a level."""
+    """Validate maze dimensions and game timings for a level."""
 
-    width: int
-    height: int
-    escape_time: int
-    level_max_time: int
+    width: int = Field(strict=True)
+    height: int = Field(strict=True)
+    escape_time: int = Field(strict=True)
+    level_max_time: int = Field(strict=True)
 
     @field_validator("width")
     @classmethod
-    def check_width(cls, value: int) -> int:
-        """Validate a maze width between 10 and 43 cells."""
+    def check_width(
+        cls,
+        value: int,
+        info: ValidationInfo,
+    ) -> int:
+        """Clamp the maze width between 10 and 43 cells."""
+        level: str = ""
+        if isinstance(info.context, dict) and "level" in info.context:
+            level = f"level {info.context['level']}, "
+
         if value < 10:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} Width must be >= 10"
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({level}width: {value})"
+                f"{Color.RST.value} Width must be >= 10\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}width = 10"
             )
+            return 10
 
         if value > 43:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} Width must be <= 43"
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({level}width: {value})"
+                f"{Color.RST.value} Width must be <= 43\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}width = 43"
             )
+            return 43
 
         return value
 
     @field_validator("height")
     @classmethod
-    def check_height(cls, value: int) -> int:
-        """Validate a maze height between 10 and 20 cells."""
+    def check_height(
+        cls,
+        value: int,
+        info: ValidationInfo,
+    ) -> int:
+        """Clamp the maze height between 10 and 20 cells."""
+        level: str = ""
+        if isinstance(info.context, dict) and "level" in info.context:
+            level = f"level {info.context['level']}, "
+
         if value < 10:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} Height must be >= 10"
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({level}height: {value})"
+                f"{Color.RST.value} Height must be >= 10\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}height = 10"
             )
+            return 10
 
         if value > 20:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} Height must be <= 20"
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({level}height: {value})"
+                f"{Color.RST.value} Height must be <= 20\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}height = 20"
             )
+            return 20
 
         return value
 
     @field_validator("escape_time")
     @classmethod
-    def check_escape_time(cls, value: int) -> int:
-        """Validate frightened duration between zero and ten seconds."""
+    def check_escape_time(
+        cls,
+        value: int,
+        info: ValidationInfo,
+    ) -> int:
+        """Clamp the frightened duration between 0 and 10 seconds."""
+        level: str = ""
+        if isinstance(info.context, dict) and "level" in info.context:
+            level = f"level {info.context['level']}, "
+
         if value < 0:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} escape_time must be >= 0"
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({level}escape_time: {value})"
+                f"{Color.RST.value} escape_time must be >= 0\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}escape_time = 0"
             )
+            return 0
 
         if value > 10:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} escape_time must be <= 10"
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({level}escape_time: {value})"
+                f"{Color.RST.value} escape_time must be <= 10\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}escape_time = 10"
             )
+            return 10
 
         return value
 
     @field_validator("level_max_time")
     @classmethod
-    def check_level_max_time(cls, value: int) -> int:
-        """Validate the level time limit between 90 and 180 seconds."""
+    def check_level_max_time(
+        cls,
+        value: int,
+        info: ValidationInfo,
+    ) -> int:
+        """Clamp the level time limit between 90 and 600 seconds."""
+        level: str = ""
+        if isinstance(info.context, dict) and "level" in info.context:
+            level = f"level {info.context['level']}, "
+
         if value < 90:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} level_max_time must be >= 90"
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({level}level_max_time: {value})"
+                f"{Color.RST.value} level_max_time must be >= 90\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}level_max_time = 90"
             )
+            return 90
 
         if value > 600:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} level_max_time must be <= 180"
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({level}level_max_time: {value})"
+                f"{Color.RST.value} level_max_time must be <= 600\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}level_max_time = 600"
             )
+            return 600
 
         return value
 
@@ -249,14 +313,14 @@ class ParseConfig(BaseModel):
     @field_validator("lives", mode="before")
     @classmethod
     def check_live(cls, value: Any) -> int:
-        """Return a valid starting life count or the default value."""
+        """Clamp the starting life count or return the default value."""
         if type(value) is not int:
             print(
                 f"\n{Color.ORANGE.value}[WARN] "
                 f"{Color.RED.value}(lives: {value})"
                 f"{Color.RST.value} Lives must be an integer\n"
                 f"{Color.MAGENTA.value}[Default value] "
-                f"{Color.GREEN.value}Live = 3"
+                f"{Color.GREEN.value}lives = 3"
             )
             return 3
 
@@ -266,10 +330,10 @@ class ParseConfig(BaseModel):
                 f"{Color.RED.value}(lives: {value})"
                 f"{Color.RST.value} Lives must be equal "
                 "to or greater than 1\n"
-                f"{Color.MAGENTA.value}[Default value] "
-                f"{Color.GREEN.value}Live = 3"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}lives = 1"
             )
-            return 3
+            return 1
 
         if value > 10:
             print(
@@ -277,34 +341,54 @@ class ParseConfig(BaseModel):
                 f"{Color.RED.value}(lives: {value})"
                 f"{Color.RST.value} Lives must be equal "
                 "to or less than 10\n"
-                f"{Color.MAGENTA.value}[Default value] "
-                f"{Color.GREEN.value}Live = 3"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}lives = 10"
             )
-            return 3
+            return 10
 
         return value
 
     @field_validator("pacgum", mode="before")
     @classmethod
     def check_pacgum(cls, value: Any) -> int:
-        """Validate the pellet percentage or return the default value."""
-        if type(value) is not int or value < 1 or value > 100:
+        """Clamp the pellet percentage or return the default value."""
+        if type(value) is not int:
             print(
                 f"\n{Color.ORANGE.value}[WARN] "
                 f"{Color.RED.value}(pacgum: {value})"
-                f"{Color.RST.value} Pacgum must be an integer "
-                "between 1 and 100\n"
+                f"{Color.RST.value} Pacgum must be an integer\n"
                 f"{Color.MAGENTA.value}[Default value] "
+                f"{Color.GREEN.value}pacgum = 100"
+            )
+            return 100
+
+        if value < 1:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}(pacgum: {value})"
+                f"{Color.RST.value} Pacgum must be >= 1\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}pacgum = 1"
+            )
+            return 1
+
+        if value > 100:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}(pacgum: {value})"
+                f"{Color.RST.value} Pacgum must be <= 100\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
                 f"{Color.GREEN.value}pacgum = 100"
             )
             return 100
 
         return value
 
+
     @field_validator("levels", mode="before")
     @classmethod
     def check_levels(cls, value: Any) -> list[LevelConfig]:
-        """Validate at least ten levels or return the default sequence."""
+        """Validate levels independently or load the default sequence."""
         if type(value) is not list or len(value) < 10:
             print(
                 f"\n{Color.ORANGE.value}[WARN] "
@@ -315,24 +399,60 @@ class ParseConfig(BaseModel):
             )
             return default_levels()
 
-        try:
-            levels: list[LevelConfig] = [
-                LevelConfig.model_validate(level)
-                for level in value
-            ]
-        except ValidationError as error:
-            message: str = error.errors()[0]["msg"].removeprefix(
-                "Value error, ")
+        defaults: list[LevelConfig] = default_levels()
+        levels: list[LevelConfig] = []
 
-            print(
-                f"\n{Color.ORANGE.value}[WARN] "
-                f"{Color.RED.value}(levels: invalid)"
-                f"{Color.RST.value} Invalid level configuration"
-                f"{message}\n"
-                f"{Color.MAGENTA.value}[Default value] "
-                f"{Color.GREEN.value}Default levels loaded"
+        for index, level in enumerate(value):
+            number: int = index + 1
+            default_index: int = min(index, len(defaults) - 1)
+            default_level: LevelConfig = defaults[default_index]
+
+            if isinstance(level, LevelConfig):
+                level = level.model_dump()
+
+            if not isinstance(level, dict):
+                print(
+                    f"\n{Color.ORANGE.value}[WARN] "
+                    f"{Color.RED.value}(level {number}: {level})"
+                    f"{Color.RST.value} The level must be an object\n"
+                    f"{Color.MAGENTA.value}[Default value] "
+                    f"{Color.GREEN.value}Default level {default_index + 1} "
+                    f"loaded for level {number}"
+                )
+                levels.append(default_level)
+                continue
+
+            level_data: dict[str, Any] = level.copy()
+            default_data: dict[str, Any] = default_level.model_dump()
+
+            for key, default_value in default_data.items():
+                if key not in level_data:
+                    print(
+                        f"\n{Color.ORANGE.value}[WARN] "
+                        f"{Color.RED.value}(level {number}, {key}: missing)"
+                        f"{Color.RST.value} Missing configuration key\n"
+                        f"{Color.MAGENTA.value}[Default value] "
+                        f"{Color.GREEN.value}{key} = {default_value}"
+                    )
+                    level_data[key] = default_value
+
+                elif type(level_data[key]) is not int:
+                    print(
+                        f"\n{Color.ORANGE.value}[WARN] "
+                        f"{Color.RED.value}(level {number}, "
+                        f"{key}: {level_data[key]})"
+                        f"{Color.RST.value} {key} must be an integer\n"
+                        f"{Color.MAGENTA.value}[Default value] "
+                        f"{Color.GREEN.value}{key} = {default_value}"
+                    )
+                    level_data[key] = default_value
+
+            levels.append(
+                LevelConfig.model_validate(
+                    level_data,
+                    context={"level": number},
+                )
             )
-            return default_levels()
 
         return levels
 
@@ -348,7 +468,7 @@ class ParseConfig(BaseModel):
         value: Any,
         info: ValidationInfo,
     ) -> int:
-        """Validate positive points or use the default for the field."""
+        """Clamp points or use the default value for the field."""
         defaults: dict[str, int] = {
             "points_per_pacgum": 1,
             "points_per_super_pacgum": 10,
@@ -374,10 +494,10 @@ class ParseConfig(BaseModel):
                 f"{Color.RED.value}({info.field_name}: {value})"
                 f"{Color.RST.value} The number of points must be "
                 "equal to or greater than 1\n"
-                f"{Color.MAGENTA.value}[Default value] "
-                f"{Color.GREEN.value}{info.field_name} = {default_points}"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}{info.field_name} = 1"
             )
-            return default_points
+            return 1
 
         if value > 100:
             print(
@@ -385,10 +505,11 @@ class ParseConfig(BaseModel):
                 f"{Color.RED.value}({info.field_name}: {value})"
                 f"{Color.RST.value} The number of points must be "
                 "equal to or less than 100\n"
-                f"{Color.MAGENTA.value}[Default value] "
-                f"{Color.GREEN.value}{info.field_name} = {default_points}"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}{info.field_name} = 100"
             )
-            return default_points
+            return 100
+
         return value
 
     @field_validator(
@@ -402,7 +523,7 @@ class ParseConfig(BaseModel):
         value: Any,
         info: ValidationInfo,
     ) -> int:
-        """Validate movement speed or use the default for the field."""
+        """Clamp movement speed or use the default for the field."""
         defaults: dict[str, int] = {
             "speed_player": 50,
             "speed_ghosts": 25,
@@ -411,42 +532,78 @@ class ParseConfig(BaseModel):
         assert info.field_name is not None
         default_speed: int = defaults[info.field_name]
 
-        if type(value) is not int or value < 1 or value > 100:
+        if type(value) is not int:
             print(
                 f"\n{Color.ORANGE.value}[WARN] "
                 f"{Color.RED.value}({info.field_name}: {value})"
-                f"{Color.RST.value} Speed must be an integer "
-                "between 1 and 100 percent\n"
+                f"{Color.RST.value} Speed must be an integer\n"
                 f"{Color.MAGENTA.value}[Default value] "
                 f"{Color.GREEN.value}{info.field_name} = {default_speed}"
             )
             return default_speed
 
+        if value < 1:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({info.field_name}: {value})"
+                f"{Color.RST.value} Speed must be >= 1 percent\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}{info.field_name} = 1"
+            )
+            return 1
+
+        if value > 100:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}({info.field_name}: {value})"
+                f"{Color.RST.value} Speed must be <= 100 percent\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}{info.field_name} = 100"
+            )
+            return 100
+
         return value
 
     @field_validator("time_respawn_ghost", mode="before")
     @classmethod
-    def check_escape_time(cls, value: int) -> int:
-        """Validate ghost respawn delay between zero and five seconds."""
-        if type(value) is not int or value < 0:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} time_respawn_ghost must be "
-                "an integer >= 0"
+    def check_respawn_time(cls, value: Any) -> int:
+        """Clamp ghost respawn delay or return the default value."""
+        if type(value) is not int:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}(time_respawn_ghost: {value})"
+                f"{Color.RST.value} time_respawn_ghost must be an integer\n"
+                f"{Color.MAGENTA.value}[Default value] "
+                f"{Color.GREEN.value}time_respawn_ghost = 3"
             )
+            return 3
 
-        if type(value) is not int or value > 5:
-            raise ValueError(
-                f"\n{Color.BLUE.value}[INFO]"
-                f"{Color.RST.value} time_respawn_ghost must be <= 5"
+        if value < 0:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}(time_respawn_ghost: {value})"
+                f"{Color.RST.value} time_respawn_ghost must be >= 0\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}time_respawn_ghost = 0"
             )
+            return 0
+
+        if value > 5:
+            print(
+                f"\n{Color.ORANGE.value}[WARN] "
+                f"{Color.RED.value}(time_respawn_ghost: {value})"
+                f"{Color.RST.value} time_respawn_ghost must be <= 5\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}time_respawn_ghost = 5"
+            )
+            return 5
 
         return value
 
     @field_validator("seed", mode="before")
     @classmethod
     def check_seed(cls, value: Any) -> int:
-        """Return an integer seed or the default value of 42."""
+        """Clamp the seed to at least 1 or use the default value."""
         if type(value) is not int:
             print(
                 f"\n{Color.ORANGE.value}[WARN] "
@@ -460,11 +617,11 @@ class ParseConfig(BaseModel):
             print(
                 f"\n{Color.ORANGE.value}[WARN] "
                 f"{Color.RED.value}(seed: {value})"
-                f"{Color.RST.value} the seed must be greater than 0\n"
-                f"{Color.MAGENTA.value}[Default value] "
-                f"{Color.GREEN.value}seed = 42"
+                f"{Color.RST.value} Seed must be greater than 0\n"
+                f"{Color.MAGENTA.value}[Clamped value] "
+                f"{Color.GREEN.value}seed = 1"
             )
-            return 42
+            return 1
         return value
 
 
@@ -479,6 +636,22 @@ def json_to_data(file: str) -> ParseConfig:
                     json_content = json_content + line
 
             json_data: object = json.loads(json_content)
+
+            if isinstance(json_data, dict):
+                for key, field in ParseConfig.model_fields.items():
+                    if key not in json_data:
+                        default_value: Any = field.default
+                        if key == "levels":
+                            default_value = "Default levels loaded"
+
+                        print(
+                            f"\n{Color.ORANGE.value}[WARN] "
+                            f"{Color.RED.value}({key}: missing)"
+                            f"{Color.RST.value} Missing configuration key\n"
+                            f"{Color.MAGENTA.value}[Default value] "
+                            f"{Color.GREEN.value}{key} = {default_value}"
+                        )
+
             return ParseConfig.model_validate(json_data)
 
     except FileNotFoundError:
@@ -517,6 +690,16 @@ def json_to_data(file: str) -> ParseConfig:
             f"\n{Color.ORANGE.value}[WARN] "
             f"{Color.RED.value}(config: {file})"
             f"{Color.RST.value} The configuration file is not valid UTF-8\n"
+            f"{Color.MAGENTA.value}[Default value] "
+            f"{Color.GREEN.value}Default configuration loaded"
+        )
+        return ParseConfig()
+
+    except (ValueError, RecursionError) as error:
+        print(
+            f"\n{Color.ORANGE.value}[WARN] "
+            f"{Color.RED.value}(config: {file})"
+            f"{Color.RST.value} Invalid configuration: {error}\n"
             f"{Color.MAGENTA.value}[Default value] "
             f"{Color.GREEN.value}Default configuration loaded"
         )
