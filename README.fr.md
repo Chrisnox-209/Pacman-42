@@ -144,8 +144,8 @@ Le fichier de configuration principal en développement est [`config.json`](conf
   # Les lignes commençant par # sont ignorées par le chargeur du jeu.
   "highscore_filename": "scores.json",
   "lives": 3,
-  "pacgum": 100,
-  "speed_player": 100,
+  "pacgum": 42,
+  "speed_player": 50,
   "speed_ghosts": 25,
   "points_per_pacgum": 10,
   "points_per_super_pacgum": 50,
@@ -158,7 +158,7 @@ Le fichier de configuration principal en développement est [`config.json`](conf
 La clé `levels` peut être omise pour utiliser les dix niveaux intégrés par défaut. Lorsqu'elle est fournie, le parseur attend **au moins dix objets de niveau**, chacun contenant `width`, `height`, `escape_time` et `level_max_time`. Exemple :
 
 ```json
-{"width": 20, "height": 20, "escape_time": 6, "level_max_time": 90}
+{"width": 20, "height": 20, "escape_time": 6, "level_max_time": 160}
 ```
 
 ### Référence des paramètres
@@ -170,10 +170,10 @@ La colonne **Valeur par défaut** indique les valeurs utilisées par `ParseConfi
 | `highscore_filename` | `scores.json` | `scores.json` | Chemin du fichier JSON des meilleurs scores. |
 | `levels` | 10 niveaux prédéfinis | 10 niveaux configurés | Dimensions des labyrinthes, durée du mode effrayé et temps limite par niveau. |
 | `lives` | `3` | `3` | Nombre de vies au départ. |
-| `speed_player` | `100` | `100` | Vitesse du joueur, de 1 à 100 % de la vitesse de base. |
+| `speed_player` | `50` | `50` | Vitesse du joueur, de 1 à 100 % de la vitesse de base. |
 | `speed_ghosts` | `25` | `25` | Vitesse des fantômes, de 1 à 100 % de la vitesse de base. |
 | `time_respawn_ghost` | `3` | `3` | Temps d'attente en secondes avant la réactivation d'un fantôme mangé. |
-| `pacgum` | `100` | `100` | Pourcentage des cases admissibles contenant une Pac-Gum normale. |
+| `pacgum` | `100` | `42` | Pourcentage des cases admissibles contenant une Pac-Gum normale. |
 | `points_per_pacgum` | `1` | `10` | Points gagnés avec une Pac-Gum. |
 | `points_per_super_pacgum` | `10` | `50` | Points gagnés avec une Super Pac-Gum. |
 | `points_per_ghost` | `15` | `15` | Points gagnés en mangeant un fantôme effrayé. |
@@ -181,15 +181,15 @@ La colonne **Valeur par défaut** indique les valeurs utilisées par `ParseConfi
 | `levels[].width` | 20 à 40 cases | 20 à 40 cases | Largeur du labyrinthe. Valeurs acceptées de 10 à 43 cases. |
 | `levels[].height` | 20 cases | 20 cases | Hauteur du labyrinthe. Valeurs acceptées de 10 à 20 cases. |
 | `levels[].escape_time` | 1 à 6 s | 1 à 6 s | Durée pendant laquelle les fantômes sont comestibles après une Super Pac-Gum. Valeurs acceptées de 0 à 10 s. |
-| `levels[].level_max_time` | 90 à 600 s | 90 à 600 s | Temps limite du niveau. Valeurs acceptées de 90 à 180 s. |
+| `levels[].level_max_time` | 160 à 340 s | 160 à 340 s | Temps limite du niveau. Valeurs acceptées de 90 à 600 s. |
 
-Les vitesses sont des pourcentages d'une cadence de base de **10 cases par seconde**. Avec les valeurs intégrées, Pac-Man se déplace jusqu'à 10 cases/s et les fantômes jusqu'à 2,5 cases/s.
+Les vitesses sont des pourcentages d'une cadence de base de **10 cases par seconde**. Avec les valeurs intégrées, Pac-Man se déplace jusqu'à 5 cases/s et les fantômes jusqu'à 2,5 cases/s.
 
-Les dix niveaux ont des délais de **90, 100, 110, 115, 125, 135, 140, 150, 160 et 175 secondes**. Au niveau 10, une Super Pac-Gum rend les fantômes comestibles pendant **une seconde**.
+Les dix niveaux ont des délais de **160, 185, 210, 220, 235, 250, 270, 285, 310 et 340 secondes**. Au niveau 10, une Super Pac-Gum rend les fantômes comestibles pendant **une seconde**.
 
 Place `level_max_time` dans chaque objet de niveau. La partie se termine lorsque le temps restant atteint zéro.
 
-Les paramètres absents prennent leur valeur par défaut et les clés inconnues sont ignorées. Une graine nulle, négative ou d'un autre type qu'un entier déclenche un avertissement et revient à `42`. Si un niveau est invalide, le jeu recharge la liste de niveaux intégrée. Si la validation de la configuration échoue, le jeu affiche un avertissement et recharge la configuration intégrée.
+Les paramètres absents prennent leur valeur par défaut et les clés inconnues sont ignorées. Une graine entière nulle ou négative est ramenée à `1`. Une valeur d’un autre type est remplacée par `42`. Dans les deux cas, le jeu affiche un avertissement. Si un niveau est invalide, le jeu recharge la liste de niveaux intégrée. Si la validation de la configuration échoue, le jeu affiche un avertissement et recharge la configuration intégrée.
 
 ## Système de meilleurs scores
 

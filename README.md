@@ -144,8 +144,8 @@ The main development configuration is [`config.json`](config.json). Its format i
   # Lines beginning with # are ignored by the game's config loader.
   "highscore_filename": "scores.json",
   "lives": 3,
-  "pacgum": 100,
-  "speed_player": 100,
+  "pacgum": 42,
+  "speed_player": 50,
   "speed_ghosts": 25,
   "points_per_pacgum": 10,
   "points_per_super_pacgum": 50,
@@ -158,7 +158,7 @@ The main development configuration is [`config.json`](config.json). Its format i
 The `levels` key may be omitted to use the built-in list of ten levels. If supplied, the parser expects **at least ten** level objects, each containing `width`, `height`, `escape_time`, and `level_max_time`, for example:
 
 ```json
-{"width": 20, "height": 20, "escape_time": 6, "level_max_time": 90}
+{"width": 20, "height": 20, "escape_time": 6, "level_max_time": 160}
 ```
 
 ### Configuration reference
@@ -170,10 +170,10 @@ The **built-in default** column shows the values used by `ParseConfig()`. The **
 | `highscore_filename` | `scores.json` | `scores.json` | Path to highscore JSON data. |
 | `levels` | 10 predefined levels | 10 configured levels | Maze dimensions, frightened duration, and time limit for each level. |
 | `lives` | `3` | `3` | Starting lives. |
-| `speed_player` | `100` | `100` | Player speed, from 1 to 100% of the base speed. |
+| `speed_player` | `50` | `50` | Player speed, from 1 to 100% of the base speed. |
 | `speed_ghosts` | `25` | `25` | Ghost speed, from 1 to 100% of the base speed. |
 | `time_respawn_ghost` | `3` | `3` | Delay in seconds before an eaten ghost becomes active again at its corner. |
-| `pacgum` | `100` | `100` | Percentage of eligible cells receiving a regular Pac-Gum. |
+| `pacgum` | `100` | `42` | Percentage of eligible cells receiving a regular Pac-Gum. |
 | `points_per_pacgum` | `1` | `10` | Points for a regular Pac-Gum. |
 | `points_per_super_pacgum` | `10` | `50` | Points for a Super Pac-Gum. |
 | `points_per_ghost` | `15` | `15` | Points for eating a frightened ghost. |
@@ -181,15 +181,15 @@ The **built-in default** column shows the values used by `ParseConfig()`. The **
 | `levels[].width` | 20–40 cells | 20–40 cells | Maze width. Accepted range is 10–43 cells. |
 | `levels[].height` | 20 cells | 20 cells | Maze height. Accepted range is 10–20 cells. |
 | `levels[].escape_time` | 1–6 s | 1–6 s | How long ghosts are edible after a Super Pac-Gum. Accepted range is 0–10 s. |
-| `levels[].level_max_time` | 90–600 s | 90–600 s | Level time limit. Accepted range is 90–180 s. |
+| `levels[].level_max_time` | 160–340 s | 160–340 s | Level time limit. Accepted range is 90–600 s. |
 
-Movement speed is a percentage of **10 cells per second**. With the built-in settings, Pac-Man moves at up to 10 cells/s and ghosts at up to 2.5 cells/s.
+Movement speed is a percentage of **10 cells per second**. With the built-in settings, Pac-Man moves at up to 5 cells/s and ghosts at up to 2.5 cells/s.
 
-The ten level time limits are **90, 100, 110, 115, 125, 135, 140, 150, 160, and 175 seconds**. At level 10, a Super Pac-Gum makes ghosts edible for **one second**.
+The ten level time limits are **160, 185, 210, 220, 235, 250, 270, 285, 310, and 340 seconds**. At level 10, a Super Pac-Gum makes ghosts edible for **one second**.
 
 Set `level_max_time` inside each level object. Reaching zero remaining time ends the game.
 
-Missing settings use their built-in defaults, and unknown keys are ignored. A seed that is zero, negative, or a non-integer produces a warning and falls back to `42`. An invalid level entry reloads the built-in level list. If the configuration fails validation as a whole, the game warns and loads the built-in configuration.
+Missing settings use their built-in defaults, and unknown keys are ignored. A zero or negative integer seed is set to `1`. A non-integer seed falls back to `42`. Both cases produce a warning. An invalid level entry reloads the built-in level list. If the configuration fails validation as a whole, the game warns and loads the built-in configuration.
 
 ## Highscore System
 
